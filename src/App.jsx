@@ -1,35 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useContext } from "react";
+import "./App.css";
+import va from "./assets/ai.png";
+import speekImage from "./assets/speak.gif";
+import aigif from "./assets/aiVoice.gif";
+import { FaMicrophone } from "react-icons/fa";
+import { DataContext } from "./context/UserContext";
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  let { recognition, speeking, setSpeeking, prompt,setPrompt, response,setResponse } =
+    useContext(DataContext);
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+    <div className="main">
+      <img src={va} id="sifra"></img>
+      <h1>I'm Sifra2.O, Your Advanced vertial Assistant</h1>
+
+      {!speeking ? (
+        <button
+          onClick={() => {
+            setSpeeking(true);
+            recognition.start();
+            setResponse(false)
+            setPrompt("listening...")
+          }}
+        >
+          Click Here <FaMicrophone></FaMicrophone>
         </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      ) : (
+        <div id="resImg">
+          {!response ? (
+            <img src={speekImage} id="speakImg"></img>
+          ) : (
+            <img src={aigif} id="aigif"></img>
+          )}
+          <p>{prompt}</p>
+        </div>
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
