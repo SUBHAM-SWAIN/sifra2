@@ -1,9 +1,4 @@
-# netlify.toml
 [build]
   command = "npm run build"
-  publish = "build"  # use "dist" if using Vite
+  publish = "dist"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
